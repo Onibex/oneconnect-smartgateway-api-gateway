@@ -1,0 +1,7 @@
+# SOC 2 (C-MC.2): riesgo aceptado, ver soc2/aceptacion-riesgo-spring-2026-10.md
+# Solo se corrigen en Spring Framework 7.0.9 (Spring Boot 4). Las funciones afectadas no se usan.
+# Al vencer exp, Trivy vuelve a reportarlos: revisar si hay backport 6.2.x.
+# SSE con view fragments (no se usa)
+CVE-2026-47890 exp:2027-01-13
+# RouterFunction con DispatcherServlet (no se usa)
+CVE-2026-47892 exp:2027-01-13

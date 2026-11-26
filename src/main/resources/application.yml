@@ -1,0 +1,99 @@
+# SPDX-License-Identifier: LicenseRef-PolyForm-Strict-1.0.0 OR LicenseRef-PolyForm-Free-Trial-1.0.0
+# Copyright (c) 2026 Onibex, LLC. All rights reserved.
+#
+# Part of Onibex OneConnect.
+# Source-available under PolyForm Strict 1.0.0 / PolyForm Free Trial 1.0.0.
+# Commercial licenses: contact@onibex.com - see LICENSE.md.
+#
+auth:
+  url: http://auth.oneconnect.svc.cluster.local:9001/auth/api/v1/auth/validatetoken
+  softauthtoken: ${AUTH_SOFTAUTHTOKEN:}
+security:
+  cors-allowed-origins: ${CORS_ALLOWED_ORIGINS:https://onibex.cloud}
+  rate-limited-paths:
+    - /auth/api/v1/auth/signin
+    - /auth/api/v1/auth/signup
+    - /auth/api/v1/changepassword/request
+    - /auth/api/v1/changepassword/process
+    - /auth/api/v1/presignup/postsignup
+  rate-limit-max-requests: ${RATE_LIMIT_MAX_REQUESTS:10}
+  rate-limit-window-seconds: ${RATE_LIMIT_WINDOW_SECONDS:60}
+server:
+  port: 9000
+  netty:
+    accesslog: true
+  error:
+    include-message: never
+    include-binding-errors: never
+    include-stacktrace: never
+    include-exception: false
+spring:
+  application:
+    name: gateway
+  cloud:
+    gateway:
+      server:
+        webflux:
+          routes:
+            - id: builder-versions
+              uri: http://builder.oneconnect.svc.cluster.local:7071/
+              predicates:
+                - Path=/builder/api/v1/versions
+            - id: builder
+              uri: http://builder.oneconnect.svc.cluster.local:7071/
+              predicates:
+                - Path=/builder/**
+              filters:
+                - SecurityFilter
+            - id: logs
+              uri: http://logs.oneconnect.svc.cluster.local:7072/
+              predicates:
+                - Path=/logs/controller-logs/**
+              filters:
+                - SecurityFilter
+            - id: metrics
+              uri: http://metrics.oneconnect.svc.cluster.local:7070/
+              predicates:
+                - Path=/metrics/controller/**
+              filters:
+                - SecurityFilter
+            - id: cwc
+              uri: http://cwcback.oneconnect.svc.cluster.local:6660/
+              predicates:
+                - Path=/cwc/**
+              filters:
+                - SecurityFilter
+            - id: auth
+              uri: http://auth.oneconnect.svc.cluster.local:9001/
+              predicates:
+                - Path=/auth/**
+            - id: metricsreporter
+              uri: http://metrics.oneconnect.svc.cluster.local:7070/
+              predicates:
+                - Path=/metrics/reporter/**
+              filters:
+                - SoftSecurityFilter
+            - id: logsreporter
+              uri: http://logs.oneconnect.svc.cluster.local:7072/
+              predicates:
+                - Path=/logs/reporter/**
+              filters:
+                - SoftSecurityFilter
+            - id: licensemanager
+              uri: http://licensemanager.datasynchub.svc.cluster.local:9088/
+              predicates:
+                - Path=/licensemanager/**
+              filters:
+                - SecurityFilter
+            - id: sap-otel
+              uri: http://sap-otel:9124/
+              predicates:
+                - Path=/sap-otel/**
+              filters:
+                - SecurityFilter
+#NOMENCLATURA DE ENDPOINTS EN KUBERNETES
+#<service-name>.<namespace>.svc.cluster.local:<service-port>
+
+logging:
+  level:
+    reactor.netty.http.server.AccessLog: INFO

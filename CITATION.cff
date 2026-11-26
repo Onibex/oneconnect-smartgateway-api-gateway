@@ -1,0 +1,23 @@
+# NOTE: 'license:' is intentionally omitted — PolyForm Strict/Free Trial are not in
+# the SPDX License List; 'license-url' is the CFF field for that case.
+# Validate:  pipx run cffconvert --validate
+cff-version: 1.2.0
+message: "If you reference this project, please cite it as below."
+title: "Onibex OneConnect — API Gateway"
+abstract: >-
+  Spring Cloud Gateway API gateway for the Onibex OneConnect platform.
+type: software
+authors:
+  - name: "Onibex, LLC"
+    website: "https://onibex.com"
+license-url: "https://polyformproject.org/licenses/strict/1.0.0"
+version: "1.3.0"
+date-released: "2026-11-06"
+url: "https://onibex.com"
+repository-code: "https://github.com/onibex/oneconnect-api-gateway"
+keywords:
+  - api-gateway
+  - spring-cloud-gateway
+  - spring-boot
+  - java
+  - microservices

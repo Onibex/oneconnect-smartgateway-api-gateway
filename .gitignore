@@ -1,0 +1,56 @@
+HELP.md
+target/
+!.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+### STS ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+
+### IntelliJ IDEA ###
+.idea
+*.iws
+*.iml
+*.ipr
+
+### NetBeans ###
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+build/
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+### VS Code ###
+.vscode/
+
+### Secrets, certificates and scan output (SOC 2 C-MC.31/C-MC.32) ###
+*.p12
+*.jks
+*.pfx
+*.pem
+*.key
+*.crt
+*.cer
+keystore*
+truststore*
+certificados/
+.env
+.env.*
+!.env.example
+*-secret*.yaml
+release/
+audit-evidence/
+*trivy*.json
+*-report*.json
+*.sarif
+dependency-check-report.*
+zap-report*

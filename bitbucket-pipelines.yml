@@ -1,0 +1,29 @@
+image: maven:3-eclipse-temurin-17
+
+pipelines:
+  default:
+    - step:
+        name: "Build and Test"
+        caches:
+          - maven
+        script:
+          - mvn clean install
+
+  branches:
+    kb:
+      #- step:
+      #    name: "Despliegue a producción"
+      #    script:
+      #      - echo "Desplegando a producción"
+      #      - ./deploy.sh
+      - step: # Nuevo paso de SonarQube
+          name: "SonarQube analysis"
+          caches:
+            - maven
+            - sonar
+          script:
+            - mvn verify org.sonarsource.scanner.maven:sonar-maven-plugin:sonar -Dsonar.projectKey=oneconnect-gateway -Dsonar.projectName='oneconnect-gateway'
+
+definitions:
+  caches:
+    sonar: ~/.sonar
