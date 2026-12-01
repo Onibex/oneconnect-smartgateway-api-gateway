@@ -10,7 +10,7 @@
 	</parent>
 	<groupId>com.onibex</groupId>
 	<artifactId>apigateway</artifactId>
-	<version>1.3.0-SNAPSHOT</version>
+	<version>1.4.0</version>
 	<name>apigateway</name>
 	<description>apigateway</description>
     <licenses>
