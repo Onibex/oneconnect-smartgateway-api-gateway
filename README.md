@@ -2,7 +2,7 @@
 
 Spring Cloud Gateway with edge JWT authentication (static routing). Part of the **Onibex OneConnect** platform.
 
-> **Two gateway topologies.** This repository is the **standalone** API gateway: static routes with edge JWT authentication (no service discovery). For the Eureka-based, load-balanced gateway, see [`oneconnect-loadbalancer`](https://github.com/onibex/oneconnect-loadbalancer).
+> **Two gateway topologies.** This repository is the **standalone** API gateway: static routes with edge JWT authentication (no service discovery). For the Eureka-based, load-balanced gateway, see [`oneconnect-smartgateway-loadbalancer`](https://github.com/Onibex/oneconnect-smartgateway-loadbalancer).
 
 ## Role
 
