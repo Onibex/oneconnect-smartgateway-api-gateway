@@ -14,7 +14,7 @@ license-url: "https://polyformproject.org/licenses/strict/1.0.0"
 version: "1.4.0"
 date-released: "2026-12-01"
 url: "https://onibex.com"
-repository-code: "https://github.com/onibex/oneconnect-api-gateway"
+repository-code: "https://github.com/Onibex/oneconnect-smartgateway-api-gateway"
 keywords:
   - api-gateway
   - spring-cloud-gateway
